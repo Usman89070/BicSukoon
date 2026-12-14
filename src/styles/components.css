@@ -2404,3 +2404,9 @@ ol.timeline {
     animation: none;
   }
 }
+
+/* a hero picture that opens full size (e.g. the Sukoon Drive plan) */
+.page-hero__zoom {
+  display: block;
+  cursor: zoom-in;
+}

@@ -381,8 +381,11 @@
 .page-hero-split--framed.page-hero-split--sm .page-hero-split__visual {
   max-width: 440px;
 }
+.page-hero-split--framed .page-hero-split__visual.page-hero-split__visual--whole {
+  aspect-ratio: auto;
+}
 @media (max-width: 899px) {
-  .page-hero-split--framed .page-hero-split__visual {
+  .page-hero-split--framed .page-hero-split__visual:not(.page-hero-split__visual--whole) {
     aspect-ratio: 16 / 10;
     border-radius: var(--radius-lg);
   }

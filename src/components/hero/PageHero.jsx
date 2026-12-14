@@ -36,7 +36,14 @@ export default function PageHero({ eyebrow, title, lead, media, visual: customVi
       {watching && <VideoLightbox title={film?.title ?? title} tag={film?.caption} src={videoSrc} onClose={() => setWatching(false)} />}
     </>
   ) : (
-    <Media src={media?.image ?? film?.poster} label={media?.label} eager />
+    // media.zoom: the picture opens full size in a new tab (e.g. a plan with small print)
+    media?.zoom && media.image ? (
+      <a className="page-hero__zoom" href={media.image} target="_blank" rel="noopener noreferrer" aria-label={`${media.label ?? 'Picture'}: open full size`}>
+        <Media src={media.image} label={media.label} eager />
+      </a>
+    ) : (
+      <Media src={media?.image ?? film?.poster} label={media?.label} eager />
+    )
   ))
 
   const text = (

@@ -30,7 +30,8 @@ export default function SukoonDrive() {
       title="Sukoon Drive"
       lead="Photos and videos of Sukoon Drive"
       description="Sukoon Drive, linking the Brisbane Islamic Centre and Sukoon Village: photos, videos and projected timeline."
-      media={{ image: imageFor('timeline-sukoon-drive'), label: 'Sukoon Drive' }}
+      // the approved plan, shown whole (frame in the picture's own shape)
+      media={{ image: imageFor('sukoon-drive-plan'), whole: true, zoom: true, label: 'Sukoon Drive – approved plan' }}
     >
       <section className="section">
         <div className="container container--wide">
