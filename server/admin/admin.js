@@ -20,3 +20,17 @@ document.querySelectorAll('form.form').forEach((form) => {
   kinds.forEach((k) => k.addEventListener('change', sync))
   sync()
 })
+
+// Share Videos: copy a video's link
+document.querySelectorAll('.js-copy').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const text = btn.dataset.copy
+    const done = () => {
+      const label = btn.textContent
+      btn.textContent = 'Copied ✓'
+      setTimeout(() => (btn.textContent = label), 1800)
+    }
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(done, () => window.prompt('Copy this link:', text))
+    else window.prompt('Copy this link:', text)
+  })
+})

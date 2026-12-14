@@ -142,3 +142,11 @@ label.check input { width: auto; }
 .photos__item .check { font-size: 0.82rem; }
 .check--danger { color: #b3261e; }
 @media (max-width: 640px) { .form__row { grid-template-columns: 1fr; } }
+
+/* Share Videos */
+.row__thumb video { width: 100%; height: 100%; object-fit: cover; }
+.share-link { display: flex; align-items: stretch; border: 1px solid #d9d7ea; border-radius: 10px; overflow: hidden; background: #fff; }
+.share-link__root { display: flex; align-items: center; padding: 0 10px; background: #f3f2fa; color: #4a4766; font-size: 0.9rem; white-space: nowrap; }
+.share-link input { flex: 1; min-width: 0; border: 0 !important; border-radius: 0 !important; margin: 0 !important; }
+.share-row__link { font-size: 0.85rem; word-break: break-all; }
+.share-row__link a { color: #3b3290; }

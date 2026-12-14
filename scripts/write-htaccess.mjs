@@ -46,6 +46,10 @@ DirectoryIndex index.html index.php
   # Every other URL is a page inside one of the apps
   RewriteRule ^bic(/.*)?$ bic/index.html [L]
   RewriteRule ^sukoon(/.*)?$ sukoon/index.html [L]
+
+  # A shared video's link (admin panel → Share Videos): https://<domain>/<name>
+  # (share.php shows the starting page for a name that is not a shared video)
+  RewriteRule ^([a-z0-9]+(?:-[a-z0-9]+)*)/?$ share.php?s=$1 [L,QSA]
   RewriteRule ^ index.html [L]
 </IfModule>
 

@@ -422,6 +422,7 @@ $shown = count(array_filter($guests, fn ($g) => empty($g['hidden'])));
         <?php foreach (COLLECTIONS as $key => $c): ?>
           <a href="./?list=<?= e($key) ?>" <?= $key === $type ? 'aria-current="page"' : '' ?>><?= e($c['label']) ?></a>
         <?php endforeach; ?>
+        <a href="shares.php">Share Videos</a>
       </nav>
       <nav class="top__nav">
         <a href="<?= e($meta['page']) ?>" target="_blank" rel="noopener">View page ↗</a>
