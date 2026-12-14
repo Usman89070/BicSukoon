@@ -1,6 +1,5 @@
 import { useCallback, useState } from 'react'
 import { timeline, timelineIntro } from '../data/timeline'
-import { visualisationNote } from '../data/gallery'
 import { useGallery } from '../hooks/useGallery'
 import { GalleryThumb } from '../components/gallery/GalleryMedia'
 import GalleryLightbox from '../components/gallery/GalleryLightbox'
@@ -47,7 +46,6 @@ export default function SukoonDrive() {
       {items.length > 0 && (
         <section className="section gallery-page">
           <div className="container container--wide">
-            <p className="home-gallery__note">{visualisationNote}</p>
             <ul className="gallery-grid">
               {items.map((p, i) => (
                 <Reveal as="li" key={p.id} delay={(i % 3) * 80} className="gallery-grid__item">
