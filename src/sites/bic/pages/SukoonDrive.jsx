@@ -15,6 +15,7 @@ export default function SukoonDrive() {
   return (
     <PageShell
       title="Sukoon Drive"
+      lead="Photos and videos of Sukoon Drive"
       description="Sukoon Drive at the Brisbane Islamic Centre: film and projected timeline."
       media={{ image: imageFor('timeline-sukoon-drive'), label: 'Sukoon Drive' }}
     >
