@@ -124,7 +124,7 @@ export const sites = {
     // notice: shown first; the form opens only after the visitor agrees
     interest: {
       label: 'Expressions of Interest',
-      href: 'https://form.jotform.com/232951557837468',
+      href: 'https://form.jotform.com/263467726185064',
       logo: { image: 'logo-ray-white-rochedale', alt: 'Ray White Rochedale' },
       notice: {
         title: 'Privacy Notice',
