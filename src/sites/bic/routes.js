@@ -16,4 +16,5 @@ export const routes = [
   '/gallery',
   '/contact',
   '/privacy-policy',
+  '/sukoon-drive',
 ]

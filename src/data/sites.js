@@ -48,6 +48,7 @@ export const sites = {
           { label: 'Project Updates', to: '/project-updates', text: 'Milestones and current stage' },
         ],
       },
+      { label: 'Sukoon Drive', to: '/sukoon-drive' },
       {
         label: 'Community',
         dynamic: 'events', // each event added in the admin panel is listed under Events (hooks/useNav.js)

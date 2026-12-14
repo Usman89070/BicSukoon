@@ -19,6 +19,7 @@ const Donate = lazyPage(() => import('./pages/Donate'))
 const Qmchc = lazyPage(() => import('./pages/Qmchc'))
 const Vision = lazyPage(() => import('./pages/Vision'))
 const Privacy = lazyPage(() => import('./pages/Privacy'))
+const SukoonDrive = lazyPage(() => import('./pages/SukoonDrive'))
 
 // The Childcare Centre is on the Sukoon Village website only; old BIC links go there.
 function ToSukoonChildcare() {
@@ -57,6 +58,7 @@ export default function BicApp() {
         <Route path="gallery/:project" element={<Navigate to="/gallery" replace />} />
         <Route path="contact" element={<ContactPage />} />
         <Route path="privacy-policy" element={<Privacy />} />
+        <Route path="sukoon-drive" element={<SukoonDrive />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
