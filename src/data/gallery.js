@@ -17,6 +17,8 @@ export const visualisationNote = 'All images and videos are architectural visual
 export const galleries = {
   bic: { id: 'bic', title: 'BIC Gallery', name: 'Brisbane Islamic Centre', path: '/gallery' },
   sukoon: { id: 'sukoon', title: 'Sukoon Gallery', name: 'Sukoon Village', path: '/gallery' },
+  // photos and videos of the BIC website's Sukoon Drive page (admin panel → Gallery → "Sukoon Drive page")
+  'sukoon-drive': { id: 'sukoon-drive', title: 'Sukoon Drive', name: 'Sukoon Drive', path: '/sukoon-drive' },
 }
 
 const dropped = import.meta.glob('../assets/images/gallery-{bic,sukoon}-*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' })

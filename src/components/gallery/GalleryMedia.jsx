@@ -10,7 +10,7 @@ export function GalleryThumb({ item }) {
         <img src={item.src} alt="" loading="lazy" decoding="async" className="gallery-card__img" />
       ) : (
         <span className={`gallery-card__placeholder gallery-card__placeholder--${item.project}`} aria-hidden="true">
-          <Logo project={item.project ?? SITE_ID} tone="dark" height={item.project === 'sukoon' ? 56 : 46} decorative />
+          <Logo project={item.project === 'sukoon' ? 'sukoon' : item.project ? 'bic' : SITE_ID} tone="dark" height={item.project === 'sukoon' ? 56 : 46} decorative />
         </span>
       )}
       {item.kind === 'video' && (

@@ -21,12 +21,13 @@ export function useGallery() {
           data.gallery
             .map((g) => ({
               id: g.id,
-              project: g.project === 'sukoon' ? 'sukoon' : 'bic',
+              project: g.project === 'sukoon' || g.project === 'sukoon-drive' ? g.project : 'bic',
               kind: g.kind === 'video' ? 'video' : 'photo',
               title: g.title,
               // cover: uploaded picture, built-in render, else YouTube's own thumbnail
               src: g.photo ? `${API}/${g.photo}` : g.builtin ? imageFor(g.builtin) : g.youtube ? `https://i.ytimg.com/vi/${g.youtube}/hqdefault.jpg` : null,
-              video: g.video ? videoUrl(`${g.project}/${g.video}`) : null,
+              // Sukoon Drive videos are in the BIC video folder
+              video: g.video ? videoUrl(`${g.project === 'sukoon' ? 'sukoon' : 'bic'}/${g.video}`) : null,
               youtube: g.youtube || null,
             }))
             .filter((g) => (g.kind === 'video' ? g.video || g.youtube : g.src)),

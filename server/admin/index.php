@@ -226,7 +226,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             $item['video_uploaded'] = true;
                             $item['youtube'] = null;
                         } elseif ($file !== '' && $file !== $item['video']) {
-                            if (!gallery_video_exists($project, $file)) throw new RuntimeException('No video named “' . $file . '” was found in bic-videos/' . $project . '/. Check the spelling (including spaces and capitals) or upload it first.');
+                            if (!gallery_video_exists($project, $file)) throw new RuntimeException('No video named “' . $file . '” was found in bic-videos/' . gallery_video_folder($project) . '/. Check the spelling (including spaces and capitals) or upload it first.');
                             delete_gallery_video($item);
                             $item['video'] = $file;
                             $item['video_uploaded'] = false;

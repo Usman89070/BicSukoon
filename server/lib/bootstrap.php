@@ -68,7 +68,8 @@ const COLLECTIONS = [
 ];
 const FILM_SITES = ['bic' => 'BIC website', 'sukoon' => 'Sukoon website'];
 
-const GALLERY_PROJECTS = ['bic' => 'BIC Gallery', 'sukoon' => 'Sukoon Gallery'];
+// 'sukoon-drive': photos and videos for the BIC website's Sukoon Drive page (its videos live in bic-videos/bic/)
+const GALLERY_PROJECTS = ['bic' => 'BIC Gallery', 'sukoon' => 'Sukoon Gallery', 'sukoon-drive' => 'Sukoon Drive page (BIC)'];
 const GALLERY_PHOTO_MAX_WIDTH = 2000;
 const VIDEO_TYPES = ['mp4' => 'video/mp4', 'm4v' => 'video/mp4', 'webm' => 'video/webm', 'mov' => 'video/quicktime'];
 
@@ -223,7 +224,13 @@ function delete_photo(?string $name, string $type = 'guests'): void
 function gallery_video_dir(string $project): string
 {
     if (!isset(GALLERY_PROJECTS[$project])) throw new InvalidArgumentException('Unknown gallery');
-    return video_store_dir($project);
+    return video_store_dir(gallery_video_folder($project));
+}
+
+/** The website video folder a gallery's videos live in (bic or sukoon). */
+function gallery_video_folder(string $project): string
+{
+    return $project === 'sukoon' ? 'sukoon' : 'bic';
 }
 
 function valid_video_name(string $name): bool
@@ -236,7 +243,7 @@ function valid_video_name(string $name): bool
 function gallery_video_exists(string $project, string $name): bool
 {
     if (!valid_video_name($name) || !isset(GALLERY_PROJECTS[$project])) return false;
-    return is_file(gallery_video_dir($project) . $name) || is_file(dirname(__DIR__) . '/videos/' . $project . '/' . $name);
+    return is_file(gallery_video_dir($project) . $name) || is_file(dirname(__DIR__) . '/videos/' . gallery_video_folder($project) . '/' . $name);
 }
 
 /** Stores an uploaded video in bic-videos/<project>/ and returns its file name. */
@@ -244,7 +251,7 @@ function store_video(array $file, string $id, string $project): string
 {
     $err = $file['error'] ?? UPLOAD_ERR_NO_FILE;
     if ($err === UPLOAD_ERR_INI_SIZE || $err === UPLOAD_ERR_FORM_SIZE) {
-        throw new RuntimeException('This video is larger than the server allows (' . ini_get('upload_max_filesize') . '). Upload it with Hostinger’s File Manager into bic-videos/' . $project . '/ and type its file name instead.');
+        throw new RuntimeException('This video is larger than the server allows (' . ini_get('upload_max_filesize') . '). Upload it with the File Manager into bic-videos/' . gallery_video_folder($project) . '/ and type its file name instead.');
     }
     if ($err !== UPLOAD_ERR_OK) throw new RuntimeException('The video could not be uploaded. Please try again.');
     $ext = strtolower(pathinfo((string) $file['name'], PATHINFO_EXTENSION));
