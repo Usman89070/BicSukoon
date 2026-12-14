@@ -92,12 +92,15 @@ function PlaylistItem({ film, active, onPick, onReady }) {
  * full-screen viewer (like every other film on the site); a chosen box
  * also becomes the large film. Films not on the server yet are left out.
  */
-export default function FilmPlaylist({ showRow = true, onlyTitle = null }) {
+export default function FilmPlaylist({ showRow = true, onlyTitle = null, list = null }) {
   // onlyTitle looks in both websites' lists (Sukoon Drive's film is on the BIC list, shown on both sites)
   const row = useRowFilms(!!onlyTitle)
   // the large film first (it also has a box, to come back to it), then the admin panel's films;
   // onlyTitle: just the admin panel's film with that title (e.g. the Sukoon Drive page)
-  const films = onlyTitle
+  // list: films given by the page itself (e.g. the Sukoon Drive page's own uploaded videos)
+  const films = list
+    ? list
+    : onlyTitle
     ? row.filter((f) => f.title?.trim().toLowerCase() === onlyTitle.toLowerCase())
     : mainFilm
       ? [mainFilm, ...row.filter((f) => f.src !== mainFilm.src)]

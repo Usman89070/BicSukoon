@@ -17,12 +17,16 @@ import CtaBand from '../templates/CtaBand'
 const driveTimeline = timeline.bic.filter((m) => /sukoon drive/i.test(m.group ?? m.title))
 
 /**
- * Sukoon Drive: its film (admin panel → Current Status Videos, title "Sukoon
- * Drive"), its photos and videos (admin panel → Gallery → "Sukoon Drive page")
+ * Sukoon Drive: its first uploaded video as the large film, its photos and videos (admin panel → Gallery → "Sukoon Drive page")
  * and its timeline.
  */
 export default function SukoonDrive() {
-  const items = useGallery().filter((p) => p.project === 'sukoon-drive')
+  const all = useGallery().filter((p) => p.project === 'sukoon-drive')
+  // the large player: the first video uploaded for this page (admin panel → Gallery → "Sukoon Drive page");
+  // it is not repeated in the grid under it
+  const first = all.find((p) => p.kind === 'video')
+  const film = first ? [{ id: first.id, title: first.title || 'Sukoon Drive', caption: '', src: first.video, youtube: first.youtube, cover: first.src }] : null
+  const items = first ? all.filter((p) => p !== first) : all
   const [open, setOpen] = useState(null)
   const close = useCallback(() => setOpen(null), [])
   return (
@@ -33,11 +37,13 @@ export default function SukoonDrive() {
       // the approved plan, shown whole (frame in the picture's own shape)
       media={{ image: imageFor('sukoon-drive-plan'), whole: true, zoom: true, label: 'Sukoon Drive – approved plan' }}
     >
-      <section className="section">
-        <div className="container container--wide">
-          <Reveal variant="scale"><FilmPlaylist onlyTitle="Sukoon Drive" showRow={false} /></Reveal>
-        </div>
-      </section>
+      {film && (
+        <section className="section">
+          <div className="container container--wide">
+            <Reveal variant="scale"><FilmPlaylist list={film} showRow={false} /></Reveal>
+          </div>
+        </section>
+      )}
       {items.length > 0 && (
         <section className="section gallery-page">
           <div className="container container--wide">
