@@ -1,17 +1,17 @@
 import { useCallback, useState } from 'react'
-import { timeline, timelineIntro } from '../../../data/timeline'
-import { visualisationNote } from '../../../data/gallery'
-import { useGallery } from '../../../hooks/useGallery'
-import { GalleryThumb } from '../../../components/gallery/GalleryMedia'
-import GalleryLightbox from '../../../components/gallery/GalleryLightbox'
-import Icon from '../../../components/common/Icon'
-import { imageFor } from '../../../utils/images'
-import SectionHeader from '../../../components/common/SectionHeader'
-import Reveal from '../../../components/common/Reveal'
-import Timeline from '../../../components/timeline/Timeline'
-import FilmPlaylist from '../../../components/video/FilmPlaylist'
-import PageShell from '../../../templates/PageShell'
-import CtaBand from '../../../templates/CtaBand'
+import { timeline, timelineIntro } from '../data/timeline'
+import { visualisationNote } from '../data/gallery'
+import { useGallery } from '../hooks/useGallery'
+import { GalleryThumb } from '../components/gallery/GalleryMedia'
+import GalleryLightbox from '../components/gallery/GalleryLightbox'
+import Icon from '../components/common/Icon'
+import { imageFor } from '../utils/images'
+import SectionHeader from '../components/common/SectionHeader'
+import Reveal from '../components/common/Reveal'
+import Timeline from '../components/timeline/Timeline'
+import FilmPlaylist from '../components/video/FilmPlaylist'
+import PageShell from '../templates/PageShell'
+import CtaBand from '../templates/CtaBand'
 
 // the Sukoon Drive part of the BIC timeline (data/timeline.js)
 const driveTimeline = timeline.bic.filter((m) => /sukoon drive/i.test(m.group ?? m.title))
@@ -29,7 +29,7 @@ export default function SukoonDrive() {
     <PageShell
       title="Sukoon Drive"
       lead="Photos and videos of Sukoon Drive"
-      description="Sukoon Drive at the Brisbane Islamic Centre: film and projected timeline."
+      description="Sukoon Drive, linking the Brisbane Islamic Centre and Sukoon Village: photos, videos and projected timeline."
       media={{ image: imageFor('timeline-sukoon-drive'), label: 'Sukoon Drive' }}
     >
       <section className="section">

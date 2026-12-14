@@ -106,6 +106,7 @@ export const sites = {
           { label: 'Childcare Centre', to: '/childcare-centre', text: 'Nurturing the next generation' },
         ],
       },
+      { label: 'Sukoon Drive', to: '/sukoon-drive' },
       { label: 'Gallery', to: '/gallery' }, // each site shows only its own gallery
     ],
     // No donation page on Sukoon unless the organisation confirms one.

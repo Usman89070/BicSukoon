@@ -19,7 +19,7 @@ const Donate = lazyPage(() => import('./pages/Donate'))
 const Qmchc = lazyPage(() => import('./pages/Qmchc'))
 const Vision = lazyPage(() => import('./pages/Vision'))
 const Privacy = lazyPage(() => import('./pages/Privacy'))
-const SukoonDrive = lazyPage(() => import('./pages/SukoonDrive'))
+const SukoonDrive = lazyPage(() => import('../../templates/SukoonDrivePage'))
 
 // The Childcare Centre is on the Sukoon Village website only; old BIC links go there.
 function ToSukoonChildcare() {

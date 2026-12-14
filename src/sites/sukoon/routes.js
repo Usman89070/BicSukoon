@@ -5,5 +5,6 @@ export const routes = [
   '/lifestyle-centre',
   '/childcare-centre',
   '/project-updates',
+  '/sukoon-drive',
   '/gallery',
 ]

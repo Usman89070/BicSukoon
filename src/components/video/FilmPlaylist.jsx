@@ -24,7 +24,7 @@ const mainFilm = mainId ? fromVideos(mainId) : null
 const builtInRow = rowIds.map(fromVideos)
 
 /** The row of films for this website: from the admin panel ("Current Status Videos"), else the built-in list. */
-function useRowFilms() {
+function useRowFilms(allSites = false) {
   const [films, setFilms] = useState(builtInRow)
   useEffect(() => {
     const ctrl = new AbortController()
@@ -34,11 +34,11 @@ function useRowFilms() {
         if (!Array.isArray(data?.films)) return
         setFilms(
           data.films
-            .filter((f) => (f.project === 'sukoon' ? 'sukoon' : 'bic') === brand && (f.video || f.youtube))
+            .filter((f) => (allSites || (f.project === 'sukoon' ? 'sukoon' : 'bic') === brand) && (f.video || f.youtube))
             .map((f) => ({
               id: f.id,
               title: f.title,
-              src: f.video ? videoUrl(`${brand}/${f.video}`) : null,
+              src: f.video ? videoUrl(`${f.project === 'sukoon' ? 'sukoon' : 'bic'}/${f.video}`) : null,
               youtube: f.youtube || null,
               cover: f.photo ? `${API}/${f.photo}` : f.youtube ? `https://i.ytimg.com/vi/${f.youtube}/hqdefault.jpg` : null,
             })),
@@ -46,7 +46,7 @@ function useRowFilms() {
       })
       .catch(() => {})
     return () => ctrl.abort()
-  }, [])
+  }, [allSites])
   return films
 }
 
@@ -93,7 +93,8 @@ function PlaylistItem({ film, active, onPick, onReady }) {
  * also becomes the large film. Films not on the server yet are left out.
  */
 export default function FilmPlaylist({ showRow = true, onlyTitle = null }) {
-  const row = useRowFilms()
+  // onlyTitle looks in both websites' lists (Sukoon Drive's film is on the BIC list, shown on both sites)
+  const row = useRowFilms(!!onlyTitle)
   // the large film first (it also has a box, to come back to it), then the admin panel's films;
   // onlyTitle: just the admin panel's film with that title (e.g. the Sukoon Drive page)
   const films = onlyTitle

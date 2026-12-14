@@ -10,6 +10,7 @@ const SeniorsLiving = lazyPage(() => import('./pages/SeniorsLiving'))
 const ChildcarePage = lazyPage(() => import('../../templates/ChildcarePage'))
 const NotFound = lazyPage(() => import('../../templates/NotFound'))
 const GalleryPage = lazyPage(() => import('../../templates/GalleryPage'))
+const SukoonDrive = lazyPage(() => import('../../templates/SukoonDrivePage'))
 
 /** Sukoon Village website. */
 export default function SukoonApp() {
@@ -28,6 +29,7 @@ export default function SukoonApp() {
         <Route path="project-updates" element={<StatusPage />} />
         <Route path="project-status" element={<Navigate to="/project-updates" replace />} />
         <Route path="gallery" element={<GalleryPage project="sukoon" />} />
+        <Route path="sukoon-drive" element={<SukoonDrive />} />
         {/* each site shows only its own gallery; older links land on it */}
         <Route path="gallery/:project" element={<Navigate to="/gallery" replace />} />
         {/* the Contact page is off on Sukoon for now; old links go to the home page */}

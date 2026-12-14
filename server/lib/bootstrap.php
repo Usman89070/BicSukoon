@@ -69,7 +69,7 @@ const COLLECTIONS = [
 const FILM_SITES = ['bic' => 'BIC website', 'sukoon' => 'Sukoon website'];
 
 // 'sukoon-drive': photos and videos for the BIC website's Sukoon Drive page (its videos live in bic-videos/bic/)
-const GALLERY_PROJECTS = ['bic' => 'BIC Gallery', 'sukoon' => 'Sukoon Gallery', 'sukoon-drive' => 'Sukoon Drive page (BIC)'];
+const GALLERY_PROJECTS = ['bic' => 'BIC Gallery', 'sukoon' => 'Sukoon Gallery', 'sukoon-drive' => 'Sukoon Drive page (BIC + Sukoon)'];
 const GALLERY_PHOTO_MAX_WIDTH = 2000;
 const VIDEO_TYPES = ['mp4' => 'video/mp4', 'm4v' => 'video/mp4', 'webm' => 'video/webm', 'mov' => 'video/quicktime'];
 
