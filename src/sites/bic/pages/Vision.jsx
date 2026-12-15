@@ -102,7 +102,7 @@ export default function BicVision() {
             </Reveal>
           </div>
           <Reveal variant="image" className="cc-split__media qm-space__media--end">
-            <Media src={imageFor(['about-community', 'facility-qmchc', 'facility-community-hall'])} label="Community photo" ratio="4 / 5" />
+            <Media src={imageFor('vision-wider')} label="Brisbane Islamic Centre" ratio="4 / 5" />
           </Reveal>
         </div>
       </section>
