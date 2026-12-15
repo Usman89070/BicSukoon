@@ -26,9 +26,12 @@ export default function ContactPage() {
           <ContactSection />
         </div>
       </section>
-      <section className="section section--tight">
-        <div className="container"><Reveal variant="scale"><VideoFeature id={SITE_ID === 'bic' ? 'contact' : 'sukoonContact'} ratio="21 / 9" /></Reveal></div>
-      </section>
+      {/* the film under the form: removed on BIC */}
+      {SITE_ID !== 'bic' && (
+        <section className="section section--tight">
+          <div className="container"><Reveal variant="scale"><VideoFeature id="sukoonContact" ratio="21 / 9" /></Reveal></div>
+        </section>
+      )}
     </PageShell>
   )
 }
